@@ -37,6 +37,9 @@ def run():
     }
 
     try:
+        # Exercise: you can build a little Gradio user interface that lets the user type in some business 
+        # requirements,hit a button, and when you hit a button,the callback would then call this run function,
+        # which would reset the sandbox and kick off the crew.
         reset_sandbox()
         EngineeringTeam().crew().kickoff(inputs=inputs)
     except Exception as e:

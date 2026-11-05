@@ -64,16 +64,31 @@ def run_sandbox_python(filename: str) -> str:
     Returns:
         The text printed to stdout by the executed script.
     """
+    # Run the Python script inside an isolated Docker container
     result = subprocess.run(
         [
+            # 1. "docker run": Tell Docker to create and start a new container
+            # 2. "--rm": Automatically delete the container when execution finishes (keeps system clean)
             "docker", "run", "--rm",
+
+            # 3. "-v" (volume mount): Bind-mount the host's SANDBOX_DIR directory into the container at /workspace
+            #    Any file created or modified in /workspace is saved to SANDBOX_DIR on the host
             "-v", f"{SANDBOX_DIR}:/workspace",
+
+            # 4. "-w" (working directory): Set the container's active working directory to /workspace
             "-w", "/workspace",
+
+            # 5. "python:3.13-slim": Official lightweight Python 3.13 base image to run inside the container
             "python:3.13-slim",
+
+            # 6. "python", filename: The command to execute inside the container (e.g. "python solution.py")
             "python", filename,
         ],
+        # Capture standard output (stdout) and standard error (stderr) instead of printing to the terminal
         capture_output=True,
+        # Decode the captured stdout/stderr bytes into a Python string (str) using UTF-8
         text=True,
+        # Maximum execution time in seconds; prevents infinite loops by raising TimeoutExpired if exceeded
         timeout=60,
     )
     return result.stdout
