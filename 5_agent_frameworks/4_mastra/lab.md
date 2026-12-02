@@ -31,6 +31,7 @@ This is the one TypeScript day, and it runs differently from the Python notebook
 ## Setup
 
 A little one-time setup. Two directories matter, so the commands below say which one to run each in: the **project root**, the directory called `agents` that you cloned, and **this Mastra directory**, `agents/5_agent_frameworks/4_mastra`, the folder this file lives in.
+We need to install node version 24 something for this lab.
 
 - **Node 24 LTS.** The code is TypeScript run through Node, and the board uses Node's built-in SQLite, which is flagless from Node 23.4 on. Check your version with `node --version`.
 - **The Node packages for this day.** Run this in **this Mastra directory, `agents/5_agent_frameworks/4_mastra`**, to install its dependencies once:

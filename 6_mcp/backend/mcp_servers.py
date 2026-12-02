@@ -40,6 +40,12 @@ def trader_mcp_servers() -> list[MCPServerStdio]:
     return [MCPServerStdio(p, client_session_timeout_seconds=TIMEOUT) for p in params]
 
 
+# We are passing the name as a parameter here because each trader agent is mapped 
+# to a different researcher agent and we need to make sure that each trader has it's own
+# memory database. Our traders will be working on different strategies, and we don't want 
+# them to bias each other into seeing their research and then causing all of our 
+# strategies to converge.
+
 def researcher_mcp_servers(name: str) -> list[MCPServerStdio]:
     """The researcher's MCP servers: Fetch, Tavily web search and Memory.
 
